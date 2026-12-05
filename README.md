@@ -138,6 +138,10 @@ component reads from:
 @import "./styles/screen.css";   /* copy it in, or import it from node_modules */
 ```
 
+> The relative path depends on where your global stylesheet lives: the file
+> lands at `<project root>/styles/screen.css`, so from `app/globals.css` (Next)
+> or `src/index.css` (Vite) it is `@import "../styles/screen.css";`.
+
 That is the whole setup. Without it the app still "switches theme" — the CSS
 variables change — but any component using `dark:` utilities keeps its light
 styling. This is the most common integration mistake with this library.
