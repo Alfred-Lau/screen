@@ -38,8 +38,22 @@ npx shadcn@latest add @solokit/metric-card
 ```
 
 Every item declares the `theme` item as a dependency, so the CLI also drops
-`styles/screen.css` into your project. You still have to import it once — see
-[Theming](#theming).
+`styles/screen.css` into your project and installs `clsx` + `tailwind-merge`.
+You still have to import it once — see [Theming](#theming).
+
+Components import the `cn()` helper from `@/lib/utils`. If your project doesn't
+have it yet, either run `npx shadcn@latest init` (which generates it), or add
+this file yourself at the path your `@/*` alias resolves to:
+
+```ts
+// lib/utils.ts  (Next.js: ./lib/utils.ts · Vite: ./src/lib/utils.ts)
+import { clsx, type ClassValue } from "clsx"
+import { twMerge } from "tailwind-merge"
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs))
+}
+```
 
 ### Let your editor do it
 

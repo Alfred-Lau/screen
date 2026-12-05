@@ -16,13 +16,9 @@
           "path": "styles/screen.css",
           "type": "registry:file",
           "target": "~/styles/screen.css"
-        },
-        {
-          "path": "lib/utils.ts",
-          "type": "registry:lib"
         }
       ],
-      "docs": "**One required step after install.**\n\nThis component writes `styles/screen.css` but does **not** import it. Add the import to your global stylesheet, right after Tailwind:\n\n```css\n@import \"tailwindcss\";\n@import \"./styles/screen.css\";\n```\n\nIf you skip this, every `dark:` utility in the library silently stops working and the page will flash white in dark mode — `screen.css` is what redefines the `dark` variant to follow `<html class=\"dark\">` instead of the OS setting, and it declares the design tokens all components read from.\n\nThis item also installs `lib/utils.ts` (the `cn()` helper) together with its npm deps `clsx` and `tailwind-merge`, so components that import `@/lib/utils` compile out of the box. When importing the stylesheet, adjust the relative path to where your global CSS lives: from `app/globals.css` (Next) or `src/index.css` (Vite) use `@import \"../styles/screen.css\";`.",
+      "docs": "**One required step after install.**\n\nThis component writes `styles/screen.css` but does **not** import it. Add the import to your global stylesheet, right after Tailwind:\n\n```css\n@import \"tailwindcss\";\n@import \"./styles/screen.css\";\n```\n\nIf you skip this, every `dark:` utility in the library silently stops working and the page will flash white in dark mode — `screen.css` is what redefines the `dark` variant to follow `<html class=\"dark\">` instead of the OS setting, and it declares the design tokens all components read from.\n\nThis item also installs the npm deps `clsx` and `tailwind-merge`. Components import `cn()` from `@/lib/utils` — if your project doesn't have `lib/utils.ts` yet, run `npx shadcn@latest init` or copy the `cn()` helper from the README. When importing the stylesheet, adjust the relative path to where your global CSS lives: from `app/globals.css` (Next) or `src/index.css` (Vite) use `@import \"../styles/screen.css\";`.",
       "dependencies": [
         "clsx",
         "tailwind-merge"
