@@ -1,7 +1,6 @@
 {
-  "name": "screen",
+  "name": "@solokit/screen",
   "version": "0.1.0",
-  "private": true,
   "description": "Production-ready React components for AI products — chat, agents, docs, dashboards and marketing. One file each, one theme.",
   "license": "MIT",
   "author": "SoloKit",
