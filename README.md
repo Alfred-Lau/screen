@@ -9,6 +9,11 @@ browsable site at [screen.solokit.run](https://screen.solokit.run) is a separate
 app whose source is not part of this repository — the registry it serves is built
 from the files here.
 
+The live demo is published at
+**[alfred-lau.github.io/screen](https://alfred-lau.github.io/screen/)** — every
+component rendered against real data, with light and dark themes. It rebuilds
+automatically from `main`.
+
 Issues and pull requests are welcome. See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## Install

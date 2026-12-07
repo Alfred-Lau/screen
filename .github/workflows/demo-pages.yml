@@ -1,0 +1,55 @@
+name: Demo to GitHub Pages
+
+# The demo is a plain Vite app; build it with the /screen/ base and publish to
+# gh-pages so https://alfred-lau.github.io/screen/ stays in sync with main.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "lib/**"
+      - "styles/**"
+      - "demo/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/demo-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: demo-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build demo
+        run: npx vite build --config demo/vite.config.mts --base=/screen/
+
+      - name: Add .nojekyll
+        run: touch demo/dist/.nojekyll
+
+      - name: Publish to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./demo/dist
+          publish_branch: gh-pages
+          force_orphan: true
+          user_name: "github-actions[bot]"
+          user_email: "github-actions[bot]@users.noreply.github.com"
+          commit_message: "deploy(demo): ${{ github.event.head_commit.message }}"
